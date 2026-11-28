@@ -1,9 +1,37 @@
+/* kredit-maliki: Template oleh Maliki Saputra (@malikisaputra) — https://malikisaputra.biz.id. Lisensi Nonkomersial Maliki Studio: wajib kredit, dilarang dijual (lihat LICENSE). */
 /* Service worker: simpan semua berkas agar aplikasi jalan tanpa internet. */
-var CACHE = 'kasir-umkm-v4';
-var BERKAS = ['./', './index.html', './style.css', './app.js', './manifest.webmanifest', './ikon.svg', './qris.svg', './tema.css', './tema.js', './img/logo.svg', './img/produk-contoh.svg'];
+var CACHE = 'kasir-umkm-v8';
+var BERKAS = [
+  './',
+  './index.html',
+  './style.css',
+  './app.js',
+  './manifest.webmanifest',
+  './ikon.svg',
+  './qris.svg',
+  './tema.css',
+  './tema.js',
+  './img/menu/kopi-susu-gula-aren.jpg',
+  './img/menu/americano.jpg',
+  './img/menu/cappuccino.jpg',
+  './img/menu/matcha-latte.jpg',
+  './img/menu/cokelat-panas.jpg',
+  './img/menu/teh-lemon.jpg',
+  './img/menu/nasi-goreng-kampung.jpg',
+  './img/menu/mie-goreng.jpg',
+  './img/menu/roti-bakar.jpg',
+  './img/menu/kentang-goreng.jpg',
+  './img/menu/pisang-goreng.jpg',
+  './img/menu/produk-contoh.jpg'
+];
+var TW_CDN = 'https://cdn.tailwindcss.com';
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(BERKAS); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return c.addAll(BERKAS).then(function () {
+      return c.add(new Request(TW_CDN, { mode: 'no-cors' })).catch(function () {});
+    });
+  }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
