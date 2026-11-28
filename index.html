@@ -2,12 +2,12 @@
 <!-- kredit-maliki: Template oleh Maliki Saputra (@malikisaputra) — https://malikisaputra.biz.id. Lisensi Nonkomersial Maliki Studio: wajib kredit, dilarang dijual (lihat LICENSE). -->
 <html lang="id" data-mode="terang">
 <head>
-<script src="tema.js"></script>
 <script>
+window.TEMA = window.TEMA || { nama: 'Kopi Satu', mode: 'terang' };
 (function () {
   var saved = null;
   try { saved = localStorage.getItem('kasir-umkm-mode'); } catch (e) {}
-  var m = saved || (window.TEMA && TEMA.mode) || 'terang';
+  var m = saved || TEMA.mode || 'terang';
   if (m === 'auto') m = matchMedia('(prefers-color-scheme: dark)').matches ? 'gelap' : 'terang';
   document.documentElement.setAttribute('data-mode', m);
   document.documentElement.classList.toggle('dark', m === 'gelap');
@@ -15,29 +15,28 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kopi Satu — Aplikasi Kasir UMKM</title>
-<meta name="description" content="Aplikasi kasir offline untuk UMKM: produk, stok, struk, laporan.">
-<meta name="theme-color" content="#059669">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="ikon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="ikon.svg">
+<title>Kopi Satu — Aplikasi Kasir</title>
+<meta name="description" content="Aplikasi kasir dan manajemen stok web Kopi Satu oleh Iktiar Ramadani.">
+<meta name="author" content="Iktiar Ramadani">
+<link rel="icon" href="img/ikon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="fontTema" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-  tailwind.config = {
-    darkMode: 'class',
-    theme: {
-      extend: {
-        fontFamily: {
-          sans: ['"Plus Jakarta Sans"', '"DM Sans"', 'system-ui', 'sans-serif']
+  if (window.tailwind) {
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"DM Sans"', 'system-ui', 'sans-serif']
+          }
         }
       }
-    }
-  };
+    };
+  }
 </script>
-<link rel="stylesheet" href="tema.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
@@ -54,67 +53,29 @@
 
   <div class="mx-auto my-auto w-full max-w-5xl px-4 py-6">
     <div class="grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-200/70 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/50 md:grid-cols-[1.08fr_1fr]">
-      <div class="masuk-merek relative flex flex-col justify-between gap-8 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 p-8 text-white md:p-10">
-        <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-emerald-500/15 blur-3xl"></div>
+      <div class="masuk-merek relative flex flex-col justify-between gap-7 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 p-7 text-white md:p-9">
+        <div class="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-emerald-500/20 blur-3xl"></div>
         <div class="relative">
-          <span class="inline-flex items-center rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-300">Sistem Kasir &amp; Inventori</span>
-          <h2 class="mt-4 text-2xl font-extrabold tracking-tight text-white md:text-3xl" data-tema-nama>Kopi Satu</h2>
-          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">Kelola transaksi kasir, stok varian produk, struk thermal 58mm, dan laporan penjualan langsung dari perangkat Anda tanpa bergantung koneksi internet.</p>
+          <span class="inline-flex items-center rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-300">Point of Sale Kedai</span>
+          <h2 class="mt-4 text-2xl font-extrabold leading-snug tracking-tight text-white md:text-3xl">Seduh lebih cepat, catat setiap transaksi tanpa ribet.</h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">Atur pesanan pelanggan, pantau stok menu real-time, cetak struk 58mm, hingga rekap laporan omzet harian langsung dari perangkat Anda.</p>
         </div>
-
-        <div class="relative space-y-3">
-          <div class="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
-            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-500/20 text-emerald-300">
-              <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </span>
-            <div class="min-w-0">
-              <div class="text-xs font-bold text-white">Hak Akses Terpisah</div>
-              <p class="mt-0.5 text-xs leading-relaxed text-slate-300">Mode Admin untuk manajemen penuh dan Pengguna untuk operasional kasir harian.</p>
-            </div>
-          </div>
-
-          <div class="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
-            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-500/20 text-emerald-300">
-              <svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10"/></svg>
-            </span>
-            <div class="min-w-0">
-              <div class="text-xs font-bold text-white">Kontrol Stok &amp; Varian Otomatis</div>
-              <p class="mt-0.5 text-xs leading-relaxed text-slate-300">Stok terpotong otomatis tiap transaksi dengan indikator menipis secara real-time.</p>
-            </div>
-          </div>
-
-          <div class="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
-            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-500/20 text-emerald-300">
-              <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
-            </span>
-            <div class="min-w-0">
-              <div class="text-xs font-bold text-white">Cetak Struk 58mm &amp; WhatsApp</div>
-              <p class="mt-0.5 text-xs leading-relaxed text-slate-300">Cetak nota thermal rapi atau bagikan struk digital ke pelanggan dalam sekali klik.</p>
-            </div>
-          </div>
-        </div>
+        <div class="masuk-ilus relative grid grid-cols-6 gap-2 md:grid-cols-3 md:gap-3" id="masukIlus" aria-hidden="true"></div>
       </div>
 
       <div class="masuk-form flex items-center justify-center p-6 sm:p-9">
-        <div class="masuk-kartu w-full max-w-sm">
+        <div class="masuk-kartu w-full max-w-xs">
           <div class="text-center">
-            <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Otentikasi Kasir</span>
-            <h1 id="masukToko" data-tema-nama class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Kopi Satu</h1>
-            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Pilih profil akses lalu masukkan 4 digit PIN untuk melanjutkan.</p>
+            <span class="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300">Dashboard Admin</span>
+            <h1 id="masukToko" data-tema-nama class="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Kopi Satu</h1>
+            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Masukkan 4 digit PIN Admin untuk melanjutkan.</p>
           </div>
 
-          <div id="daftarKasir" class="pilih-kasir my-5 grid grid-cols-2 gap-2.5" role="group" aria-label="Pilih peran akses"></div>
+          <div class="pin-titik my-6 flex justify-center gap-3" id="pinTitik" aria-label="PIN 4 angka"><i class="aktif"></i><i></i><i></i><i></i></div>
 
-          <div class="pin-titik my-5 flex justify-center gap-4" id="pinTitik" aria-label="PIN 4 angka"><i></i><i></i><i></i><i></i></div>
+          <div class="pad grid grid-cols-3 gap-2.5" id="padPin"></div>
 
-          <div class="pad mb-5 grid grid-cols-3 gap-2.5" id="padPin"></div>
-
-          <div class="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-center text-[11px] text-slate-600 dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-400">
-            <span class="font-semibold text-slate-800 dark:text-slate-200">PIN Default:</span>
-            <span class="ml-1">Admin <code class="font-bold text-slate-900 dark:text-white">2580</code></span>
-            <span class="mx-1.5 text-slate-300 dark:text-slate-700">|</span>
-            <span>Pengguna <code class="font-bold text-slate-900 dark:text-white">1379</code></span>
-          </div>
+          <p id="pinHint" class="mt-5 text-center text-xs text-slate-500 dark:text-slate-400">PIN default: <strong class="font-bold text-slate-700 dark:text-slate-200">2580</strong></p>
         </div>
       </div>
     </div>
@@ -133,8 +94,8 @@
   <nav class="samping hidden shrink-0 flex-col justify-between border-r border-slate-200 bg-white px-3 py-5 dark:border-slate-800 dark:bg-slate-900 md:flex md:w-52 lg:w-60" aria-label="Menu utama">
     <div class="space-y-6">
       <div class="merek min-w-0 px-3">
-        <div id="namaTokoNav" data-tema-nama class="truncate text-base font-extrabold tracking-tight text-slate-900 dark:text-white">Kasir UMKM</div>
-        <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">POS Offline</div>
+        <div id="namaTokoNav" data-tema-nama class="truncate text-base font-extrabold tracking-tight text-slate-900 dark:text-white">Kopi Satu</div>
+        <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Point of Sale</div>
       </div>
 
       <div class="flex flex-col gap-1.5">
@@ -147,16 +108,21 @@
     </div>
 
     <div class="space-y-2 border-t border-slate-200 pt-4 dark:border-slate-800">
-      <button id="btnTemaApp" type="button" class="btn-tema flex w-full items-center justify-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-600 dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:border-emerald-400" title="Ganti tema terang/gelap">
-        <svg viewBox="0 0 24 24" class="h-4 w-4"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
-        <span data-tema-label>Mode Gelap</span>
-      </button>
+      <div class="grid grid-cols-[1fr_auto] gap-1.5">
+        <button id="btnTemaApp" type="button" class="btn-tema flex items-center justify-start gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-600 dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:border-emerald-400" title="Ganti tema terang/gelap">
+          <svg viewBox="0 0 24 24" class="h-4 w-4"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+          <span data-tema-label>Mode Gelap</span>
+        </button>
+        <button id="btnResetApp" type="button" class="inline-flex items-center justify-center rounded-xl border border-red-200 bg-red-50/70 px-2.5 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-100 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-400 dark:hover:bg-red-950/70" aria-label="Reset semua data" title="Reset semua data produk &amp; riwayat">
+          <svg viewBox="0 0 24 24" class="h-4 w-4"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+      </div>
       <div class="pengguna flex items-center justify-between gap-2.5 rounded-xl bg-slate-100/80 p-2 dark:bg-slate-800/60">
         <div class="flex min-w-0 items-center gap-2.5">
           <span class="avatar grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-emerald-600 text-xs font-bold text-white" id="avatarKasir" aria-hidden="true">A</span>
           <span id="namaKasir" class="truncate text-xs font-semibold text-slate-700 dark:text-slate-200">-</span>
         </div>
-        <button id="btnKeluar" class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-500 transition hover:bg-red-50 hover:text-red-600 dark:text-slate-400 dark:hover:bg-red-950/60 dark:hover:text-red-400" aria-label="Keluar" title="Keluar / Ganti Kasir">
+        <button id="btnKeluar" class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-500 transition hover:bg-red-50 hover:text-red-600 dark:text-slate-400 dark:hover:bg-red-950/60 dark:hover:text-red-400" aria-label="Keluar" title="Keluar Dashboard">
           <svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>
         </button>
       </div>
@@ -165,12 +131,15 @@
 
   <header class="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-slate-200 bg-white/90 px-4 py-2.5 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90 md:hidden">
     <div class="merek min-w-0">
-      <div id="namaTokoMobile" data-tema-nama class="truncate text-sm font-extrabold text-slate-900 dark:text-white">Kasir UMKM</div>
+      <div id="namaTokoMobile" data-tema-nama class="truncate text-sm font-extrabold text-slate-900 dark:text-white">Kopi Satu</div>
       <div id="namaKasirMobile" class="truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">-</div>
     </div>
     <div class="flex items-center gap-1.5">
       <button id="btnTemaMobile" type="button" class="btn-tema inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200" aria-label="Ganti tema">
         <svg viewBox="0 0 24 24" class="h-4 w-4"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+      </button>
+      <button id="btnResetMobile" type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-red-200 bg-red-50 text-red-600 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-400" aria-label="Reset semua data" title="Reset semua data">
+        <svg viewBox="0 0 24 24" class="h-4 w-4"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
       </button>
       <button id="btnKeluarMobile" type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:text-red-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300" aria-label="Keluar">
         <svg viewBox="0 0 24 24" class="h-4 w-4"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>
@@ -180,8 +149,8 @@
 
   <main class="flex min-w-0 flex-1 flex-col md:overflow-y-auto">
     <section class="hal aktif flex-1" id="hal-kasir">
-      <div class="pos grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_370px] xl:grid-cols-[minmax(0,1fr)_400px]">
-        <div class="pos-kiri min-w-0 p-4 pb-6 sm:p-6">
+      <div class="pos grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_370px] xl:grid-cols-[minmax(0,1fr)_400px]" id="posKasir">
+        <div class="pos-kiri min-w-0 p-4 sm:p-6">
           <header class="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-2xl">Pilih Menu</h2>
@@ -193,26 +162,45 @@
               <button id="btnClearCari" type="button" hidden class="absolute right-2.5 rounded-md px-1.5 py-0.5 text-xs font-bold text-slate-400 hover:text-slate-700 dark:hover:text-slate-200" aria-label="Bersihkan pencarian">×</button>
             </label>
           </header>
+
+          <div id="barLanjutMobile" class="sticky top-[57px] z-10 mb-4 flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/95 px-3.5 py-2.5 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 md:top-2 lg:hidden">
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">Pesanan dipilih</div>
+              <div class="flex items-baseline gap-1.5 text-sm font-extrabold text-slate-900 dark:text-white">
+                <span id="mobJumlah">0 item</span>
+                <span class="text-slate-300 dark:text-slate-600">·</span>
+                <span id="mobTotal" class="text-emerald-600 dark:text-emerald-400">Rp0</span>
+              </div>
+            </div>
+            <button type="button" id="btnLanjutMobile" disabled class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none">
+              <span>Lanjut</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+
           <div class="chip-baris mb-4 flex gap-2 overflow-x-auto pb-1" id="chipKategori"></div>
           <div class="grid-produk grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-3.5 xl:grid-cols-4" id="gridProduk"></div>
         </div>
 
-        <aside class="keranjang flex flex-col border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-0 lg:h-[calc(100vh-64px)] lg:border-l" id="panelKeranjang">
-          <div class="mx-auto mt-2.5 h-1 w-10 rounded-full bg-slate-300 dark:bg-slate-700 lg:hidden"></div>
+        <aside class="keranjang flex flex-col border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-0 lg:h-screen lg:border-l" id="panelKeranjang">
+          <div class="flex items-center justify-between gap-2 border-b border-slate-100 px-4 py-3 dark:border-slate-800 lg:hidden">
+            <button type="button" id="btnKembaliMenu" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+              <span>Pilih Menu</span>
+            </button>
+            <span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">Detail &amp; Pembayaran</span>
+          </div>
           <header class="flex items-center justify-between border-b border-slate-100 px-5 py-4 dark:border-slate-800">
             <div>
               <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Pesanan <span id="kerNomor" class="font-semibold text-slate-400">#0001</span></h2>
               <span class="text-xs font-medium text-slate-500 dark:text-slate-400" id="kerJumlah">0 item</span>
             </div>
-            <div class="flex items-center gap-1">
-              <button type="button" class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/50" id="btnKosongkan">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Kosongkan
-              </button>
-              <button type="button" id="btnTutupKeranjang" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 lg:hidden" aria-label="Tutup keranjang">×</button>
-            </div>
+            <button type="button" class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/50" id="btnKosongkan">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Kosongkan
+            </button>
           </header>
 
-          <ul class="ker-daftar flex-1 divide-y divide-dashed divide-slate-200 overflow-y-auto px-5 py-2 dark:divide-slate-800" id="kerDaftar"></ul>
+          <ul class="ker-daftar divide-y divide-dashed divide-slate-200 px-5 py-2 dark:divide-slate-800 lg:flex-1 lg:overflow-y-auto" id="kerDaftar"></ul>
 
           <div class="border-t border-slate-100 bg-slate-50/90 p-4 dark:border-slate-800 dark:bg-slate-950/60">
             <div class="mb-3">
@@ -227,7 +215,17 @@
                 <span>Diskon</span>
                 <span class="flex items-center gap-1.5">
                   <input id="inDiskon" type="number" min="0" inputmode="numeric" value="0" aria-label="Nilai diskon" class="w-24 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-right text-xs font-semibold text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
-                  <select id="tipeDiskon" aria-label="Tipe diskon" class="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-semibold text-slate-700 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"><option value="rp">Rp</option><option value="persen">%</option></select>
+                  <div class="dd relative" data-dd="tipeDiskon" data-up="1">
+                    <input type="hidden" id="tipeDiskon" value="rp">
+                    <button type="button" class="dd-btn inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 shadow-xs transition hover:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200" aria-haspopup="listbox" aria-expanded="false" aria-label="Tipe diskon">
+                      <span class="dd-label">Rp</span>
+                      <svg viewBox="0 0 24 24" class="dd-chev h-3.5 w-3.5 text-slate-400 transition-transform"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="dd-menu absolute bottom-full right-0 z-40 mb-1.5 min-w-[96px] rounded-xl border border-slate-200 bg-white p-1 shadow-xl dark:border-slate-700 dark:bg-slate-900" hidden role="listbox">
+                      <button type="button" class="dd-opt aktif" data-val="rp">Rp</button>
+                      <button type="button" class="dd-opt" data-val="persen">%</button>
+                    </div>
+                  </div>
                 </span>
               </div>
               <div class="flex items-center justify-between border-t border-dashed border-slate-300 pt-2.5 text-lg font-extrabold text-slate-900 dark:border-slate-700 dark:text-white">
@@ -235,18 +233,26 @@
                 <b id="kTotal">Rp0</b>
               </div>
             </div>
-            <button class="tombol-bayar mt-3.5 flex w-full items-center justify-between rounded-2xl bg-emerald-600 px-5 py-3.5 text-base font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none" id="btnBayar" disabled>
-              <span>Bayar Sekarang</span>
+            <div class="mt-3 rounded-2xl border border-slate-200 bg-white/90 p-3 dark:border-slate-800 dark:bg-slate-900/90" id="kotakTunaiCepat">
+              <div class="flex items-center justify-between gap-2">
+                <label for="inTunaiCepat" class="text-xs font-bold text-slate-600 dark:text-slate-300">Bayar Tunai</label>
+                <span class="text-[11px] font-semibold text-slate-400">Tekan Enter untuk bayar</span>
+              </div>
+              <div class="mt-1.5 flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 focus-within:border-emerald-500 focus-within:bg-white dark:border-slate-700 dark:bg-slate-950">
+                <span class="text-sm font-bold text-slate-400">Rp</span>
+                <input id="inTunaiCepat" type="number" min="0" step="500" inputmode="numeric" placeholder="Masukkan uang tunai…" disabled class="w-full bg-transparent text-base font-extrabold text-slate-900 tabular-nums focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:text-white">
+                <button type="button" id="btnHapusTunaiCepat" hidden class="rounded-lg px-2 py-0.5 text-xs font-bold text-slate-400 hover:bg-slate-200 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200" aria-label="Kosongkan uang tunai">×</button>
+              </div>
+              <div class="mt-2 flex flex-wrap gap-1.5" id="cepatLangsung"></div>
+              <div id="infoKembaliLangsung" hidden class="mt-2.5 flex items-center justify-between rounded-xl px-3 py-2 text-xs font-bold"></div>
+            </div>
+            <button class="tombol-bayar mt-3 flex w-full items-center justify-between rounded-2xl bg-emerald-600 px-5 py-3.5 text-base font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none" id="btnBayar" disabled>
+              <span id="teksBtnBayar">Bayar Sekarang</span>
               <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
           </div>
         </aside>
 
-        <button class="fab-keranjang fixed inset-x-4 bottom-20 z-20 flex items-center gap-3 rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-xl shadow-emerald-600/30 transition lg:hidden" id="fabKeranjang">
-          <span class="rounded-full bg-white/20 px-2.5 py-0.5 text-xs"><span id="fabJumlah">0</span> item</span>
-          <b id="fabTotal" class="text-base">Rp0</b>
-          <span class="ml-auto rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-emerald-700">Lihat Pesanan</span>
-        </button>
       </div>
     </section>
 
@@ -263,11 +269,18 @@
       </header>
       <div class="mb-4 flex flex-wrap items-center gap-3">
         <input id="cariKelola" type="search" placeholder="Cari nama produk…" class="w-full max-w-sm rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm shadow-sm focus:border-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900">
-        <select id="filterStok" aria-label="Filter status stok" class="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-700 shadow-sm focus:border-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200">
-          <option value="semua">Semua stok</option>
-          <option value="tipis">Stok menipis (&le; 5)</option>
-          <option value="habis">Stok habis (0)</option>
-        </select>
+        <div class="dd relative" data-dd="filterStok">
+          <input type="hidden" id="filterStok" value="semua">
+          <button type="button" class="dd-btn inline-flex min-w-[170px] items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-emerald-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200" aria-haspopup="listbox" aria-expanded="false" aria-label="Filter status stok">
+            <span class="dd-label truncate">Semua stok</span>
+            <svg viewBox="0 0 24 24" class="dd-chev h-4 w-4 text-slate-400 transition-transform"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dd-menu absolute left-0 top-full z-40 mt-1.5 min-w-full rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl dark:border-slate-700 dark:bg-slate-900" hidden role="listbox">
+            <button type="button" class="dd-opt aktif" data-val="semua">Semua stok</button>
+            <button type="button" class="dd-opt" data-val="tipis">Stok menipis (&le; 5)</button>
+            <button type="button" class="dd-opt" data-val="habis">Stok habis (0)</button>
+          </div>
+        </div>
       </div>
       <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <table class="tabel w-full border-collapse text-left text-sm" id="tabelProduk"></table>
@@ -278,19 +291,12 @@
       <header class="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Riwayat Transaksi</h2>
-          <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Lihat struk terdahulu, kirim ke WhatsApp, atau ekspor CSV.</p>
+          <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Lihat catatan struk terdahulu, cetak ulang nota, atau batalkan transaksi.</p>
         </div>
-        <button class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-emerald-500 hover:text-emerald-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200" id="btnEksporTrx">Ekspor CSV</button>
       </header>
       <div class="mb-4 flex flex-wrap items-center gap-2.5">
-        <input id="cariTrx" type="search" placeholder="Cari nomor TRX, kasir, atau item…" class="w-full max-w-xs rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm shadow-sm focus:border-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900">
+        <input id="cariTrx" type="search" placeholder="Cari kode nota (KS) atau nama item…" class="w-full max-w-xs rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm shadow-sm focus:border-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900">
         <input type="date" id="filterTanggal" aria-label="Filter tanggal" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm focus:border-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900">
-        <select id="filterMetode" aria-label="Filter metode bayar" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm focus:border-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200">
-          <option value="semua">Semua metode</option>
-          <option value="tunai">Tunai</option>
-          <option value="qris">QRIS</option>
-          <option value="transfer">Transfer</option>
-        </select>
       </div>
       <div class="daftar-trx grid gap-3" id="daftarTrx"></div>
     </section>
@@ -299,92 +305,114 @@
       <header class="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Laporan Penjualan</h2>
-          <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Ringkasan omzet, produk terlaris, dan metode pembayaran.</p>
+          <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Analisis omzet, performa kategori &amp; produk, pantauan stok, serta ekspor data.</p>
         </div>
-        <div class="segmen inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-sm dark:border-slate-800 dark:bg-slate-900" id="segLaporan">
-          <button data-mode="hari" class="aktif rounded-lg px-4 py-1.5 text-xs font-bold transition">Harian</button>
-          <button data-mode="bulan" class="rounded-lg px-4 py-1.5 text-xs font-bold transition">Bulanan</button>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="segmen inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-sm dark:border-slate-800 dark:bg-slate-900" id="segLaporan">
+            <button data-mode="hari" class="aktif rounded-lg px-3.5 py-1.5 text-xs font-bold transition">Harian</button>
+            <button data-mode="bulan" class="rounded-lg px-3.5 py-1.5 text-xs font-bold transition">Bulanan</button>
+            <button data-mode="semua" class="rounded-lg px-3.5 py-1.5 text-xs font-bold transition">Semua</button>
+          </div>
+          <div class="dd relative" data-dd="aksiEkspor">
+            <button type="button" class="dd-btn inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:border-emerald-500 hover:text-emerald-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200" aria-haspopup="menu" aria-expanded="false">
+              <svg viewBox="0 0 24 24" class="h-4 w-4"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>
+              <span>Ekspor Data</span>
+              <svg viewBox="0 0 24 24" class="dd-chev h-3.5 w-3.5 text-slate-400 transition-transform"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu absolute right-0 top-full z-40 mt-1.5 min-w-[205px] rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl dark:border-slate-700 dark:bg-slate-900" hidden role="menu">
+              <button type="button" class="dd-opt" id="btnEksporLapTrx">Ekspor Transaksi (CSV)</button>
+              <button type="button" class="dd-opt" id="btnEksporLapProduk">Ekspor Stok Produk (CSV)</button>
+              <button type="button" class="dd-opt" id="btnEksporLapJson">Backup Lengkap (JSON)</button>
+            </div>
+          </div>
+          <button type="button" id="btnHapusLaporan" class="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-bold text-red-700 transition hover:bg-red-100 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-400">
+            <svg viewBox="0 0 24 24" class="h-4 w-4"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>
+            <span>Hapus Data</span>
+          </button>
         </div>
       </header>
-      <input type="date" id="tglLaporan" class="mb-5 w-full max-w-xs rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm shadow-sm focus:border-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" aria-label="Tanggal laporan">
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <input type="date" id="tglLaporan" class="w-full max-w-xs rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm shadow-sm focus:border-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900" aria-label="Tanggal laporan">
+        <span id="infoPeriodeLap" class="text-xs font-semibold text-slate-500 dark:text-slate-400"></span>
+      </div>
       <div class="kartu-angka mb-5 grid grid-cols-2 gap-3.5 lg:grid-cols-4" id="kartuAngka"></div>
       <div class="mb-5 grid gap-4 lg:grid-cols-[1.45fr_1fr]">
         <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <h3 id="judulGrafik" class="mb-4 text-sm font-bold text-slate-800 dark:text-slate-100">Penjualan per jam</h3>
-          <div id="grafik" class="grafik flex h-52 items-end gap-1.5 pt-2"></div>
+          <div id="grafik" class="grafik flex h-52 items-end gap-[3px] pt-2 sm:gap-1.5"></div>
         </div>
         <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <h3 class="mb-3 text-sm font-bold text-slate-800 dark:text-slate-100">Produk terlaris</h3>
+          <h3 class="mb-3 text-sm font-bold text-slate-800 dark:text-slate-100">Produk Terlaris</h3>
           <ol id="terlaris" class="terlaris m-0 list-none p-0"></ol>
         </div>
       </div>
+      <div class="mb-5 grid gap-4 lg:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <h3 class="mb-3 text-sm font-bold text-slate-800 dark:text-slate-100">Omzet per Kategori</h3>
+          <div id="lapKategori" class="space-y-3"></div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <h3 class="mb-3 text-sm font-bold text-slate-800 dark:text-slate-100">Pantauan Stok Menipis</h3>
+          <div id="lapStokTipis" class="space-y-2"></div>
+        </div>
+      </div>
       <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <h3 class="mb-3 text-sm font-bold text-slate-800 dark:text-slate-100">Ringkasan Metode Bayar</h3>
-        <div id="metodeRingkas" class="grid gap-3 sm:grid-cols-3"></div>
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100">Rincian Transaksi Periode</h3>
+          <span id="jmlRincianLap" class="text-xs font-semibold text-slate-500 dark:text-slate-400"></span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-left text-xs sm:text-sm" id="lapTabelTrx"></table>
+        </div>
       </div>
     </section>
 
     <section class="hal mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6" id="hal-atur">
       <header class="mb-5">
-        <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Pengaturan</h2>
-        <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Sesuaikan profil struk toko, akun kasir, dan cadangan data lokal.</p>
+        <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Pengaturan Toko</h2>
+        <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Sesuaikan identitas struk kedai dengan pratinjau hasil cetak secara langsung.</p>
       </header>
-      <div class="mb-5 grid gap-4 md:grid-cols-2">
-        <form class="form space-y-3.5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900" id="formToko">
-          <h3 class="text-base font-bold text-slate-900 dark:text-white">Profil Toko (Struk)</h3>
-          <label class="grid gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400">Nama toko<input name="nama" required class="rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"></label>
-          <label class="grid gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400">Alamat<input name="alamat" class="rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"></label>
-          <label class="grid gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400">Telepon<input name="telp" class="rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"></label>
-          <label class="grid gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400">Catatan kaki struk<input name="footer" class="rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"></label>
-          <label class="grid gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400">Nama bank &amp; no. rekening (transfer)<input name="rekening" class="rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"></label>
-          <button class="rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-500">Simpan Profil</button>
+      <div class="grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
+        <form class="form flex flex-col justify-between space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900" id="formToko">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
+              <div>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Profil Toko &amp; Struk</h3>
+                <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Perubahan langsung terlihat pada pratinjau struk di samping.</p>
+              </div>
+              <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300">Thermal 58mm</span>
+            </div>
+            <label class="grid gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400">Nama toko<input name="nama" required placeholder="Mis. Kopi Satu" class="rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-medium text-slate-900 transition focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"></label>
+            <label class="grid gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400">Alamat kedai<input name="alamat" placeholder="Jl. Merdeka No. 12, Bandung" class="rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"></label>
+            <label class="grid gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400">Nomor telepon<input name="telp" placeholder="0812-0000-1234" class="rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"></label>
+            <label class="grid gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400">Catatan kaki struk<input name="footer" placeholder="Terima kasih, sampai jumpa lagi!" class="rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"></label>
+          </div>
+          <div class="pt-2">
+            <button class="w-full rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-500 sm:w-auto">Simpan Profil Toko</button>
+          </div>
         </form>
 
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <h3 class="mb-3 text-base font-bold text-slate-900 dark:text-white">Kasir &amp; PIN</h3>
-          <ul class="daftar-kasir divide-y divide-dashed divide-slate-200 dark:divide-slate-800" id="daftarKasirAtur"></ul>
-          <form class="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-[1fr_105px_95px_auto]" id="formKasir">
-            <input name="nama" placeholder="Nama" required class="rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950">
-            <input name="pin" placeholder="PIN 4 angka" pattern="\d{4}" inputmode="numeric" maxlength="4" required class="rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950">
-            <select name="peran" class="rounded-xl border border-slate-200 bg-slate-50/50 px-2.5 py-2 text-sm focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950"><option value="kasir">Kasir</option><option value="admin">Admin</option></select>
-            <button class="rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white transition hover:bg-slate-700 dark:bg-emerald-600 dark:hover:bg-emerald-500">Tambah</button>
-          </form>
-          <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">Kasir biasa tidak bisa mengubah produk, pengaturan, dan menghapus transaksi.</p>
+        <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-100/80 p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/70">
+          <div class="mb-3 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100">Pratinjau Struk</h3>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Kertas 58mm</span>
+          </div>
+          <div id="previewStruk" class="mx-auto w-full max-w-[270px] rounded-xl border border-slate-200 bg-white px-5 py-5 font-mono text-[11px] leading-relaxed text-slate-800 shadow-lg"></div>
+          <p class="mt-3 text-center text-[11px] text-slate-500 dark:text-slate-400">Tampilan simulasi nota yang dicetak kasir.</p>
         </div>
-      </div>
-
-      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <h3 class="mb-3 text-base font-bold text-slate-900 dark:text-white">Manajemen Data (Offline)</h3>
-        <div class="flex flex-wrap gap-2">
-          <button class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200" id="btnBackup">Backup JSON</button>
-          <label class="cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">Pulihkan JSON<input type="file" id="fileBackup" accept=".json,application/json" hidden></label>
-          <button class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200" id="btnEksporProduk">Ekspor Produk CSV</button>
-          <label class="cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">Impor Produk CSV<input type="file" id="fileCsv" accept=".csv,text/csv" hidden></label>
-          <button class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200" id="btnContoh">Isi Data Contoh</button>
-          <button class="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-100 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-400" id="btnReset">Hapus Semua Data</button>
-        </div>
-        <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">Format CSV produk: <code>nama,kategori,stok,varian</code> (varian ditulis <code>Reguler:15000|Large:20000</code>). Semua data tersimpan di browser perangkat ini saja.</p>
       </div>
     </section>
-
-    <footer class="kredit-maliki mt-auto w-full border-t border-slate-200 px-4 pb-24 pt-5 dark:border-slate-800 md:py-5">
-      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center text-xs text-slate-600 transition-colors dark:text-slate-400">
-        <span><strong class="font-semibold text-slate-900 dark:text-slate-100">&copy; 2026</strong> Dikembangkan oleh <a href="https://iktiarr.github.io/ByIktiarramadani/" target="_blank" rel="noopener" class="font-semibold text-slate-900 underline decoration-emerald-500 decoration-2 underline-offset-4 transition-colors hover:text-emerald-600 dark:text-white dark:hover:text-emerald-400">Iktiar Ramadani</a></span>
-        <span aria-hidden="true" class="hidden h-3.5 w-px bg-slate-300 dark:bg-slate-700 sm:inline-block"></span>
-        <span>Dibuat oleh <a href="https://malikisaputra.biz.id" target="_blank" rel="noopener" class="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-emerald-600 dark:text-slate-300 dark:decoration-slate-700 dark:hover:text-emerald-400">@malikisaputra</a></span>
-      </div>
-    </footer>
   </main>
 
   <nav class="bawah fixed inset-x-0 bottom-0 z-20 flex items-center gap-1 border-t border-slate-200 bg-white/95 px-2 pt-1.5 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 md:hidden" id="navBawah" aria-label="Navigasi bawah"></nav>
 </div>
 
 <dialog id="dlg" class="w-[min(480px,calc(100%-24px))] rounded-3xl border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100">
-  <form method="dialog" id="dlgIsi" class="max-h-[88vh] overflow-y-auto p-6"></form>
+  <form method="dialog" id="dlgIsi" class="max-h-[90vh] overflow-y-auto p-4 sm:p-6"></form>
 </dialog>
 
 <div id="struk" class="struk" aria-hidden="true"></div>
-<div id="toast" class="toast fixed bottom-6 left-1/2 z-50 max-w-[90%] rounded-full bg-slate-900 px-5 py-2.5 text-xs font-bold text-white shadow-xl dark:bg-white dark:text-slate-900" role="status"></div>
+<div id="toast" class="toast fixed bottom-24 left-1/2 z-50 max-w-[90%] rounded-full bg-slate-900 px-5 py-2.5 text-xs font-bold text-white shadow-xl dark:bg-white dark:text-slate-900 md:bottom-6" role="status"></div>
 
 <script src="app.js"></script>
 </body>
