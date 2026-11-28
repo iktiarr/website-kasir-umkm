@@ -283,10 +283,12 @@ input[type=number]::-webkit-inner-spin-button { display: none; }
 
 /* Struk thermal 58mm */
 .struk { display: none; }
+.proto-card { animation: naik .22s ease; }
 @media print {
   @page { size: 58mm auto; margin: 0; }
   body { background: #fff !important; color: #000 !important; }
   body > *:not(.struk) { display: none !important; }
+  #protoOverlay { display: none !important; }
   .struk { display: block; width: 58mm; padding: 3mm 2.5mm; font: 11px/1.35 "Courier New", monospace; color: #000; }
   .struk .tengah { text-align: center; }
   .struk .gr { border-top: 1px dashed #000; margin: 4px 0; }

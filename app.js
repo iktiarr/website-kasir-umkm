@@ -1046,9 +1046,28 @@
     });
   }
 
+  function initProtoPopup() {
+    var ov = $('#protoOverlay');
+    if (!ov) return;
+    var sekali = ov.getAttribute('data-sekali') !== '0';
+    var kunci = 'proto-popup-ditutup:' + (location.pathname || '/');
+    var nama = ov.getAttribute('data-nama') || document.title || 'Aplikasi Web';
+    var pesan = 'Halo Kak, saya sudah mencoba prototipe "' + nama + '" dan tertarik untuk informasi / pengembangan lebih lanjut.';
+    var url = 'https://wa.me/6285143875550?text=' + encodeURIComponent(pesan);
+    var wa = $('#protoWaBox', ov);
+    if (wa) wa.href = url;
+    onEl('#protoTutupBtn', 'onclick', function () {
+      ov.hidden = true;
+      if (sekali) try { sessionStorage.setItem(kunci, '1'); } catch (e) {}
+    });
+    var sudah = false;
+    if (sekali) try { sudah = sessionStorage.getItem(kunci) === '1'; } catch (e) {}
+    if (!sudah) ov.hidden = false;
+  }
+
   // ---------- Mulai ----------
   try {
-    muat(); ikatEvent(); perbaruiLabelTema();
+    muat(); ikatEvent(); perbaruiLabelTema(); initProtoPopup();
     var sesi = null; try { sesi = sessionStorage.getItem('kasir-sesi'); } catch (e) {}
     var k = sesi && D.kasir.find(function (x) { return x.id === sesi; });
     if (k) masuk(k); else if (/[?&]demo\b/.test(location.search)) { masuk(D.kasir[0]); [0, 0, 3, 8].forEach(function (i, n) { var p = D.produk[i]; if (p) tambahKeKeranjang(p, p.varian[n % p.varian.length]); }); } else tampilMasuk();

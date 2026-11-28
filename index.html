@@ -412,6 +412,26 @@ window.TEMA = window.TEMA || { nama: 'Kopi Satu', mode: 'terang' };
 </dialog>
 
 <div id="struk" class="struk" aria-hidden="true"></div>
+<div id="protoOverlay" data-nama="Kopi Satu — Aplikasi Kasir" data-sekali="1" hidden class="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="protoJudul">
+  <div class="proto-card relative w-full max-w-md rounded-3xl border border-slate-200 bg-white p-5 text-slate-900 shadow-2xl dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 sm:p-6">
+    <h2 id="protoJudul" class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Aplikasi Masih Prototipe</h2>
+    <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300 sm:text-sm">
+      Halaman ini merupakan <strong class="font-semibold text-slate-900 dark:text-white">versi prototipe &amp; demo</strong> untuk mencoba fitur secara langsung. Ingin mengembangkan versi penuh, kustomisasi fitur, atau pasang untuk usaha Anda? Hubungi langsung via WhatsApp:
+    </p>
+    <a id="protoWaBox" href="https://wa.me/6285143875550" target="_blank" rel="noopener" class="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 px-4 py-3 text-left transition hover:border-emerald-400 hover:bg-emerald-100/70 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:hover:border-emerald-700">
+      <div class="min-w-0">
+        <span class="block text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">WhatsApp Langsung</span>
+        <b class="mt-0.5 block text-base font-extrabold tracking-tight text-slate-900 dark:text-white">0851-4387-5550</b>
+      </div>
+      <span class="shrink-0 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm">Chat WA &rarr;</span>
+    </a>
+    <div class="mt-4">
+      <button type="button" id="protoTutupBtn" class="inline-flex w-full items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs font-bold text-slate-800 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700">
+        Lanjut Uji Coba
+      </button>
+    </div>
+  </div>
+</div>
 <div id="toast" class="toast fixed bottom-24 left-1/2 z-50 max-w-[90%] rounded-full bg-slate-900 px-5 py-2.5 text-xs font-bold text-white shadow-xl dark:bg-white dark:text-slate-900 md:bottom-6" role="status"></div>
 
 <script src="app.js"></script>
